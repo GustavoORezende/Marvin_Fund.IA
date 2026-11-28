@@ -1,0 +1,5 @@
+#pip install -r requirements.tx para instalar as dependencias externas necessárias ao projeto
+
+numpy
+pandas
+matplotlib
