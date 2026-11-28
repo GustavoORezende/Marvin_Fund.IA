@@ -54,12 +54,18 @@ class TrashGridEnv:
 
     def _generate_map(self) -> None:
         """Gera a grade 50x50 com paredes internas e lixo distribuído aleatoriamente."""
+        # Cada episódio começa com uma grade nova, sem restos de paredes ou lixo
+        # do episódio anterior.
         self.grid.fill(Cell.CLEAN)
 
         # Usa máscaras aleatórias para distribuir paredes; não há garantia de que
         # todas as regiões da grade permaneçam conectadas.
         wall_mask = self.rng.random((self.grid_size, self.grid_size)) < self.wall_density
         self.grid[wall_mask] = Cell.WALL
+
+        # O agente começa em (0, 0), então essa posição não pode ser parede.
+        # Ela continua elegível para receber lixo na distribuição abaixo.
+        self.grid[0, 0] = Cell.CLEAN
 
         # Calcula o número de lixos sobre as células disponíveis e sorteia posições
         # sem reposição, evitando duas peças de lixo na mesma célula.

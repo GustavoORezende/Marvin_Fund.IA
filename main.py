@@ -11,26 +11,11 @@ def main():
 
     # Cria o ambiente com tamanho, densidades de conteúdo e horizonte definidos
     # na configuração; a semente controla sua aleatoriedade.
-    env = TrashGridEnv(
-        grid_size=cfg.grid_size,
-        trash_density=cfg.trash_density,
-        wall_density=cfg.wall_density,
-        max_steps=cfg.K,
-        seed=cfg.seed,
-    )
+    env = TrashGridEnv(cfg)
 
     # Inicializa o agente Q-Learning com as dimensões do problema e os
     # parâmetros que controlam aprendizado, desconto e exploração.
-    agent = QLearningAgent(
-        num_states=cfg.S,
-        num_actions=cfg.A,
-        alpha=cfg.alpha,
-        gamma=cfg.gamma,
-        epsilon_start=cfg.epsilon_start,
-        epsilon_min=cfg.epsilon_min,
-        epsilon_decay=cfg.epsilon_decay,
-        seed=cfg.seed,
-    )
+    agent = QLearningAgent(cfg)
 
     # O logger reúne as métricas por episódio e salva os resultados na pasta
     # configurada; o trainer coordena as interações entre agente e ambiente.
